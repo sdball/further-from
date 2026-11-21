@@ -493,5 +493,131 @@
     "category": "videogames",
     "description": "Create a monster, arm it with modern and futuristic weapons, buy it tentacles so it can handle the fancier weapons, and send it to fight a friend or a horde of computer opponents. Your monster saved to disk and got stronger as it won, which has gotten it called a precursor to Pokémon. Many happy childhood hours went into this one. It was wild to have dinosaurs firing tactical nuclear weapons at each other!",
     "source": "https://en.wikipedia.org/wiki/Mail_Order_Monsters"
+  },
+  {
+    "key": "grand-theft-auto",
+    "date": "1997-11-28",
+    "title": "Grand Theft Auto released",
+    "phrase": "the release of the first Grand Theft Auto",
+    "category": "videogames",
+    "description": "DMA Design's top-down crime game began life as Race 'n' Chase, where you played the police. That was considered dull, so you became the criminal instead. Publicist Max Clifford leaned into the controversy as free promotion.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_(video_game)"
+  },
+  {
+    "key": "grand-theft-auto-london-1969",
+    "date": "1999-04",
+    "title": "Grand Theft Auto: London 1969 released",
+    "phrase": "the release of Grand Theft Auto: London 1969",
+    "category": "videogames",
+    "description": "The first Grand Theft Auto expansion moved the action to 1960s London, where getting busted became getting \"nicked.\" It won a BAFTA for its sound.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_London_1969"
+  },
+  {
+    "key": "grand-theft-auto-2",
+    "date": "1999-10-22",
+    "title": "Grand Theft Auto 2 released",
+    "phrase": "the release of Grand Theft Auto 2",
+    "category": "videogames",
+    "description": "Still top-down, now set in a retrofuturistic \"Anywhere City,\" with a gang loyalty system deciding which crime syndicates would give you work.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_2"
+  },
+  {
+    "key": "grand-theft-auto-iii",
+    "date": "2001-10-23",
+    "title": "Grand Theft Auto III released",
+    "phrase": "the release of Grand Theft Auto III",
+    "category": "videogames",
+    "description": "The series went 3D. A core team of 23 at DMA Design in Edinburgh built Liberty City, and the result became a landmark of open-world games and the best-selling game of 2001.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_III"
+  },
+  {
+    "key": "grand-theft-auto-vice-city",
+    "date": "2002-10-29",
+    "title": "Grand Theft Auto: Vice City released",
+    "phrase": "the release of Grand Theft Auto: Vice City",
+    "category": "videogames",
+    "description": "A 1986 Miami by way of Scarface and Miami Vice, praised above all for its music. It was the best-selling game of 2002.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City"
+  },
+  {
+    "key": "grand-theft-auto-san-andreas",
+    "date": "2004-10-26",
+    "title": "Grand Theft Auto: San Andreas released",
+    "phrase": "the release of Grand Theft Auto: San Andreas",
+    "category": "videogames",
+    "description": "Three cities based on Los Angeles, San Francisco, and Las Vegas in 1992. It's the best-selling PlayStation 2 game, with over 17 million copies sold.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_San_Andreas"
+  },
+  {
+    "key": "grand-theft-auto-advance",
+    "date": "2004-10-26",
+    "title": "Grand Theft Auto Advance released",
+    "phrase": "the release of Grand Theft Auto Advance",
+    "category": "videogames",
+    "description": "Released for the Game Boy Advance the same day as San Andreas: a top-down prequel to Grand Theft Auto III, set in Liberty City a year earlier.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_Advance"
+  },
+  {
+    "key": "grand-theft-auto-liberty-city-stories",
+    "date": "2005-10-25",
+    "title": "Grand Theft Auto: Liberty City Stories released",
+    "phrase": "the release of Grand Theft Auto: Liberty City Stories",
+    "category": "videogames",
+    "description": "The first 3D Grand Theft Auto for a handheld, on the PlayStation Portable. It's one of the best-selling PSP games.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Liberty_City_Stories"
+  },
+  {
+    "key": "grand-theft-auto-vice-city-stories",
+    "date": "2006-10-31",
+    "title": "Grand Theft Auto: Vice City Stories released",
+    "phrase": "the release of Grand Theft Auto: Vice City Stories",
+    "category": "videogames",
+    "description": "Back to Vice City on the PSP, this time in 1984, two years before Vice City.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Vice_City_Stories"
+  },
+  {
+    "key": "grand-theft-auto-iv",
+    "date": "2008-04-29",
+    "title": "Grand Theft Auto IV released",
+    "phrase": "the release of Grand Theft Auto IV",
+    "category": "videogames",
+    "description": "A more realistic Liberty City, researched with over 100,000 photographs of New York. It earned $310 million on its first day, the fastest-selling entertainment product in history at the time.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_IV"
+  },
+  {
+    "key": "grand-theft-auto-chinatown-wars",
+    "date": "2009-03-17",
+    "title": "Grand Theft Auto: Chinatown Wars released",
+    "phrase": "the release of Grand Theft Auto: Chinatown Wars",
+    "category": "videogames",
+    "description": "Grand Theft Auto on the Nintendo DS, built around the touch screen.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto:_Chinatown_Wars"
+  },
+  {
+    "key": "grand-theft-auto-v",
+    "date": "2013-09-17",
+    "title": "Grand Theft Auto V released",
+    "phrase": "the release of Grand Theft Auto V",
+    "category": "videogames",
+    "description": "Three protagonists, one Los Santos. It made $800 million on its first day and $1 billion in three days, and it has shipped almost 235 million copies across three console generations.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_V"
+  },
+  {
+    "key": "grand-theft-auto-online",
+    "date": "2013-10-01",
+    "title": "Grand Theft Auto Online launched",
+    "phrase": "the launch of Grand Theft Auto Online",
+    "category": "videogames",
+    "description": "The online half of Grand Theft Auto V launched to widespread technical problems, including lost characters, and then kept going for well over a decade.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_Online"
+  },
+  {
+    "key": "grand-theft-auto-vi",
+    "date": "2026-11-19",
+    "title": "Grand Theft Auto VI released",
+    "phrase": "the release of Grand Theft Auto VI",
+    "category": "videogames",
+    "description": "Thirteen years after Grand Theft Auto V, and after two delays, Rockstar returned to a Vice City in Leonida, its version of Florida. Day-one sales reached $3.79 billion, the biggest entertainment launch in history.",
+    "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
   }
 ]
