@@ -81,7 +81,7 @@
 <script src="site.js"></script>
 <script>
   const W = window.When;
-  const { $, el, fill, cap, short, isoDate, fromNow, eventHref, lifeHref, sourceLink, lifeMark, loadEvents } = window.Site;
+  const { $, el, fill, cap, short, isoDate, fromNow, eventHref, lifeHref, sourceLink, copyButton, lifeMark, loadEvents } = window.Site;
 
   const PRECISION = ["dated to the year", "dated to the month", "dated to the day"];
   // how many of the closest events "Nearby in time" shows
@@ -162,6 +162,12 @@
     return EVENTS.filter((o) => o !== e && o.when.p === W.DAY && o.when.m === e.when.m && o.when.d === e.when.d);
   }
 
+  // the event as text for a post: its title, when it was, its next anniversary, and a link
+  function postText(e) {
+    const line = el("p", {}, `${cap(W.when(e.when))}, ${sinceWords(e)}.`, anniversaryLine(e) ? [" ", anniversaryLine(e)] : null);
+    return `${e.title}\n${line.textContent}\n\n${new URL(eventHref(e.key), location.href).href}`;
+  }
+
   function renderMoment() {
     const e = state.event;
     $("around").hidden = !e;
@@ -194,17 +200,8 @@
         el("a", { class: "btn primary", href: `./?${new URLSearchParams({ a: e.key })}` }, "Compare it with another"),
         e.person ? el("a", { class: "btn", href: lifeHref(e.person) }, `${e.person.name}'s lifetime`) : null,
         el("button", { class: "btn", type: "button", "aria-keyshortcuts": "r", onclick: another }, "Another event ", el("kbd", {}, "R")),
-        el("button", {
-          class: "btn", type: "button",
-          onclick: async () => {
-            try {
-              await navigator.clipboard.writeText(location.href);
-              copied.textContent = "Link copied.";
-            } catch {
-              copied.textContent = "Couldn't copy. The address bar has the link.";
-            }
-          },
-        }, "Copy link"),
+        copyButton("Copy link", () => location.href, copied, "Link copied.", "Couldn't copy. The address bar has the link."),
+        copyButton("Copy as text", () => postText(e), copied, "Copied the event and its link, ready to post."),
         copied));
     document.title = `${e.title} · Further From`;
   }

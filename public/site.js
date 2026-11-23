@@ -58,6 +58,22 @@
       "Source", el("span", { "aria-hidden": "true" }, " ↗"));
   }
 
+  // a button that copies what text() returns and says how it went in copied,
+  // a live region. failed is what to say when the clipboard refuses.
+  function copyButton(label, text, copied, done, failed = "Couldn't copy.") {
+    return el("button", {
+      class: "btn", type: "button",
+      onclick: async () => {
+        try {
+          await navigator.clipboard.writeText(text());
+          copied.textContent = done;
+        } catch {
+          copied.textContent = failed;
+        }
+      },
+    }, label);
+  }
+
   // a row on a lifetime timeline that marks a moment instead of an event
   function lifeMark(age, date, title) {
     return el("li", {}, el("div", { class: "life-row mark" },
@@ -164,5 +180,5 @@
   }
   themeToggle();
 
-  root.Site = { $, el, fill, cap, short, isoDate, fromNow, eventHref, lifeHref, sourceLink, ageLabel, lifeMark, categoryChips, loadEvents, loadPeople };
+  root.Site = { $, el, fill, cap, short, isoDate, fromNow, eventHref, lifeHref, sourceLink, copyButton, ageLabel, lifeMark, categoryChips, loadEvents, loadPeople };
 })(window);

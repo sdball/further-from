@@ -116,7 +116,7 @@
 <script src="site.js"></script>
 <script>
   const W = window.When;
-  const { $, el, fill, cap, short, isoDate, fromNow, eventHref, sourceLink, categoryChips, loadEvents } = window.Site;
+  const { $, el, fill, cap, short, isoDate, fromNow, eventHref, sourceLink, copyButton, categoryChips, loadEvents } = window.Site;
 
   const PAIRS = [
     ["first-flight", "apollo-11-moon-landing"],
@@ -329,21 +329,20 @@
     return `From then on, ${last} will be further behind us than ${first} was behind it.`;
   }
 
-  function cardFoot() {
+  // the comparison as text for a post: the headline, how far off it is, and a link without the view
+  function postText(c) {
+    const words = [el("p", {}, headline(c)).textContent, statusLine(c)].filter(Boolean).join(" ");
+    const link = new URL(href(state.picks[0].key, state.picks[1].key), location.href);
+    return `${words}\n\n${link.href}`;
+  }
+
+  // c is the comparison, or null while a moment is still missing
+  function cardFoot(c) {
     const copied = el("span", { class: "copied", "aria-live": "polite" });
     return el("div", { class: "card-foot" },
       el("button", { class: "btn primary", type: "button", "aria-keyshortcuts": "r", onclick: another }, "Another pair ", el("kbd", {}, "R")),
-      el("button", {
-        class: "btn", type: "button",
-        onclick: async () => {
-          try {
-            await navigator.clipboard.writeText(location.href);
-            copied.textContent = "Link copied.";
-          } catch {
-            copied.textContent = "Couldn't copy. The address bar has the link.";
-          }
-        },
-      }, "Copy link"),
+      copyButton("Copy link", () => location.href, copied, "Link copied.", "Couldn't copy. The address bar has the link."),
+      c ? copyButton("Copy as text", () => postText(c), copied, "Copied the comparison and its link, ready to post.") : null,
       focusButton("comparison"),
       copied);
   }
@@ -359,7 +358,7 @@
         el("h1", { class: "headline" }, one ? `Pick a moment to compare with ${one.phrase}.` : "Pick two moments to compare."),
         el("p", { class: "status" }, "Choose from the list, or type any year or date into the search."),
         one ? el("ol", { class: "stops" }, eventStop(one, "last")) : null,
-        cardFoot());
+        cardFoot(null));
       document.title = "Further From";
       return;
     }
@@ -383,7 +382,7 @@
         eventStop(c.last, "last"),
         gapItem(c),
         eventStop(c.first, "first")),
-      cardFoot());
+      cardFoot(c));
     document.title = `${c.first.title} / ${c.last.title} · Further From`;
   }
 
