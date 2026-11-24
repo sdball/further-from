@@ -36,6 +36,13 @@ jobs:
             echo "$missing"
             exit 1
           fi
+          # site.js sends the page view once someone interacts, so count.js mustn't on load
+          counting=$(grep -rL --include='*.html' 'no_onload: true' public || true)
+          if [ -n "$counting" ]; then
+            echo "::error::These pages are missing no_onload: true in window.goatcounter, so they'd count bots and count people twice:"
+            echo "$counting"
+            exit 1
+          fi
       - uses: actions/configure-pages@v6
         if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5

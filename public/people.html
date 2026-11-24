@@ -20,7 +20,10 @@
 <script>
   // count the page, not the query string, so the dashboard shows sections
   // rather than every comparison (and never a name or birthday from life.html)
+  // no_onload: site.js counts the page once someone moves, touches, or types,
+  // which scrapers running a real browser don't
   window.goatcounter = {
+    no_onload: true,
     path: function() { return location.host + location.pathname },
     title: "People"
   }

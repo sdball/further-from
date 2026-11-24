@@ -184,16 +184,41 @@
   // event for what's on it, like "compare/nes/first-flight", so the dashboard
   // can show which comparisons and events people look at. The same path twice
   // in a row counts once, so a re-render doesn't count again, and skipCount()
-  // marks a path as counted without sending it, for the random ones. count.js
-  // loads async, so wait for it, and give up quietly if it never comes
-  // (blocked, or running locally).
+  // marks a path as counted without sending it, for the random ones.
+  //
+  // Nothing is sent until someone moves a pointer, touches, wheels, or types.
+  // Scrapers run the page's JavaScript in a real Chrome, so GoatCounter can't
+  // tell them from people, but they load a page and leave without doing any
+  // of that. Each page sets no_onload so count.js waits too, and the page
+  // view goes first, then any picks made before the first sign of a person.
+  // Not scroll: the pages scroll themselves. count.js loads async, so wait
+  // for it, and give up quietly if it never comes (blocked, or running
+  // locally).
+  const HUMAN = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"];
+  let waiting = [];
+  function send(vars) {
+    const go = () => root.goatcounter?.count?.(vars);
+    if (root.goatcounter?.count || document.readyState === "complete") go();
+    else root.addEventListener("load", go, { once: true });
+  }
+  function human() {
+    for (const type of HUMAN) root.removeEventListener(type, human, true);
+    const sends = waiting;
+    waiting = null;
+    sends.forEach(send);
+  }
+  for (const type of HUMAN) root.addEventListener(type, human, { capture: true, passive: true });
+  function sendWhenHuman(vars) {
+    if (waiting) waiting.push(vars);
+    else send(vars);
+  }
+  sendWhenHuman({});
+
   let counted = null;
   function count(path, title) {
     if (path === counted) return;
     counted = path;
-    const send = () => root.goatcounter?.count?.({ path, title, event: true });
-    if (root.goatcounter?.count || document.readyState === "complete") send();
-    else root.addEventListener("load", send, { once: true });
+    sendWhenHuman({ path, title, event: true });
   }
   function skipCount(path) {
     counted = path;

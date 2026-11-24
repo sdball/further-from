@@ -14,13 +14,15 @@ and the vetting scripts. This file covers what the README doesn't.
   `require`/`import` to it.
 - Pushing to `main` deploys. CI runs `node --test test/*.test.mjs`, then checks
   that every `.html` file in `public/` has the GoatCounter snippet
-  (`data-goatcounter="https://sdball.goatcounter.com/count"`). A new page
-  needs that snippet. Page views count by path alone, with a fixed `title`
-  per page, never the query string. What someone picks on a page (a
-  comparison, an event, a day) goes through `Site.count()` as a GoatCounter
-  event instead, and random picks go through `Site.skipCount()`. Never count
-  anything personal, like a typed date or the name and birthday on
-  `life.html`.
+  (`data-goatcounter="https://sdball.goatcounter.com/count"`) and sets
+  `no_onload: true`. A new page needs both, and must load `site.js`, which
+  sends the page view only once someone moves a pointer, touches, or types,
+  to leave out the scrapers that run pages in a real Chrome. Page views
+  count by path alone, with a fixed `title` per page, never the query
+  string. What someone picks on a page (a comparison, an event, a day) goes
+  through `Site.count()` as a GoatCounter event instead, and random picks go
+  through `Site.skipCount()`. Never count anything personal, like a typed
+  date or the name and birthday on `life.html`.
 - The git history before "Rebuild Further From as a static site" is an old
   Elixir/Phoenix app. Ignore it.
 
