@@ -180,5 +180,24 @@
   }
   themeToggle();
 
-  root.Site = { $, el, fill, cap, short, isoDate, fromNow, eventHref, lifeHref, sourceLink, copyButton, ageLabel, lifeMark, categoryChips, loadEvents, loadPeople };
+  // GoatCounter counts each page once, by its path alone. count() adds an
+  // event for what's on it, like "compare/nes/first-flight", so the dashboard
+  // can show which comparisons and events people look at. The same path twice
+  // in a row counts once, so a re-render doesn't count again, and skipCount()
+  // marks a path as counted without sending it, for the random ones. count.js
+  // loads async, so wait for it, and give up quietly if it never comes
+  // (blocked, or running locally).
+  let counted = null;
+  function count(path, title) {
+    if (path === counted) return;
+    counted = path;
+    const send = () => root.goatcounter?.count?.({ path, title, event: true });
+    if (root.goatcounter?.count || document.readyState === "complete") send();
+    else root.addEventListener("load", send, { once: true });
+  }
+  function skipCount(path) {
+    counted = path;
+  }
+
+  root.Site = { $, el, fill, cap, short, isoDate, fromNow, eventHref, lifeHref, sourceLink, copyButton, ageLabel, lifeMark, categoryChips, loadEvents, loadPeople, count, skipCount };
 })(window);

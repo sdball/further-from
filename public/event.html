@@ -84,7 +84,7 @@
 <script src="site.js"></script>
 <script>
   const W = window.When;
-  const { $, el, fill, cap, short, isoDate, fromNow, eventHref, lifeHref, sourceLink, copyButton, lifeMark, loadEvents } = window.Site;
+  const { $, el, fill, cap, short, isoDate, fromNow, eventHref, lifeHref, sourceLink, copyButton, lifeMark, loadEvents, count, skipCount } = window.Site;
 
   const PRECISION = ["dated to the year", "dated to the month", "dated to the day"];
   // how many of the closest events "Nearby in time" shows
@@ -116,7 +116,10 @@
       return a && W.value(a.on, W.DAY) === W.value(now, W.DAY);
     });
     const pool = today.length ? today : EVENTS;
-    return pool[Math.floor(Math.random() * pool.length)];
+    const e = pool[Math.floor(Math.random() * pool.length)];
+    // a random event isn't anyone's pick, so it doesn't count
+    skipCount(`event/${e.key}`);
+    return e;
   }
 
   function show(e) {
@@ -207,10 +210,14 @@
         copyButton("Copy as text", () => postText(e), copied, "Copied the event and its link, ready to post."),
         copied));
     document.title = `${e.title} · Further From`;
+    count(`event/${e.key}`, e.title);
   }
 
   function another() {
-    if (EVENTS.length) show(EVENTS[Math.floor(Math.random() * EVENTS.length)]);
+    if (!EVENTS.length) return;
+    const e = EVENTS[Math.floor(Math.random() * EVENTS.length)];
+    skipCount(`event/${e.key}`);
+    show(e);
   }
 
   // ---------- Nearby in time ----------

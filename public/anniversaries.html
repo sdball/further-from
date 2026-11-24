@@ -89,7 +89,7 @@
 <script src="site.js"></script>
 <script>
   const W = window.When;
-  const { $, el, fill, cap, short, isoDate, eventHref, sourceLink, loadEvents } = window.Site;
+  const { $, el, fill, cap, short, isoDate, eventHref, sourceLink, loadEvents, count } = window.Site;
 
   // how many anniversaries "Coming up" shows
   const SOON = 10;
@@ -163,6 +163,8 @@
           el("span", { class: "feed-pair" }, el("b", {}, e.title), el("span", { class: "tag" }, e.category)))))),
       ] : null);
     document.title = state.on ? `${W.format(on)} · Anniversaries · Further From` : "Anniversaries · Further From";
+    // a picked day counts by its month and day, since that's what has anniversaries
+    if (state.on) count(`anniversaries/${isoDate(on).slice(5)}`, W.monthDay(on));
   }
 
   // ---------- Coming up ----------
