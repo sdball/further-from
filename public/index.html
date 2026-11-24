@@ -18,8 +18,11 @@
   try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch (e) {}
 </script>
 <script>
+  // count the page, not the query string, so the dashboard shows sections
+  // rather than every comparison (and never a name or birthday from life.html)
   window.goatcounter = {
-    path: function(p) { return location.host + p }
+    path: function() { return location.host + location.pathname },
+    title: "Comparisons"
   }
 </script>
 <script data-goatcounter="https://sdball.goatcounter.com/count"
