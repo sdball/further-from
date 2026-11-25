@@ -54,6 +54,15 @@
     "source": "https://en.wikipedia.org/wiki/Rocket_League"
   },
   {
+    "key": "pong-announced",
+    "date": "1972-11-29",
+    "title": "Atari announced Pong",
+    "phrase": "Atari's announcement of Pong",
+    "category": "videogames",
+    "description": "Two paddles, one ball. Nolan Bushnell assigned Allan Alcorn to build it as a training exercise, borrowing the idea from the ping-pong game on Ralph Baer's Magnavox Odyssey, which got Atari sued. The prototype at Andy Capp's Tavern stopped working because its coin box had overflowed with quarters.",
+    "source": "https://en.wikipedia.org/wiki/Pong"
+  },
+  {
     "key": "secret-of-monkey-island-released",
     "date": "1990",
     "title": "Lucasarts released The Secret of Monkey Island",
