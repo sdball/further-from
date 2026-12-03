@@ -8,7 +8,8 @@ There's no build step and no dependencies. `public/` is the whole site, and
 pushing to `main` deploys it to GitHub Pages.
 
 ```
-public/index.html    the main page: comparison, picker, what if, upcoming crossovers, interesting pairs
+public/index.html    the main page: comparison, picker, what if, interesting pairs
+public/crossovers.html  the crossovers on the calendar: on a day, coming up, and recently passed
 public/event.html    one event: its details, the events nearest it, and its crossovers with every other event
 public/anniversaries.html  what happened on a day of the year, and the anniversaries coming up
 public/people.html   famous people, their birthdays, and when they'll have been gone as long as they lived
@@ -103,9 +104,14 @@ year-only date to the year. The page says when that happens.
 
 Any year or date also works in place of an event key: `?a=1999-12-31&b=apollo-11-moon-landing`.
 
-`?view=` shows one card on its own: `comparison`, `what-if`, `calendar`, or
-`pairs`. Each of those cards has a Focus button, and Escape shows everything
-again.
+`?view=` shows one card on its own: `comparison`, `what-if`, or `pairs`. Each
+of those cards has a Focus button, and Escape shows everything again. The old
+`?view=calendar` goes to `crossovers.html`.
+
+`crossovers.html` lists the crossovers on the calendar: the pairs that cross
+over today (or `?on=2026-12-25`), the ones coming up after it, and the ones
+passed most recently. `?category=space` keeps only the pairs with a space event
+in them. Pairs measured to the year land at the end of their year.
 
 `event.html?e=arpanet-first-message` is the page for one event: its details and
 anniversary, the events closest to it in time, others on the same day of the

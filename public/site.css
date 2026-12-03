@@ -511,6 +511,8 @@ h3.feed-head {
 
 .pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
 @media (min-width: 600px) { .pairs { grid-template-columns: 1fr 1fr; } }
+.pairs-card { margin-top: 1.5rem; }
+@media (min-width: 1000px) { body:not([data-view]) .pairs-card .pairs { grid-template-columns: repeat(3, 1fr); } }
 .pairs a {
   display: block; height: 100%;
   padding: 0.85rem 1rem;

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crossovers · Further From</title>
+<meta name="description" content="The crossovers on the calendar: the days we get further from one moment in history than it was from another.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crossovers · Further From">
+<meta property="og:description" content="The crossovers on the calendar: the days we get further from one moment in history than it was from another.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>
+  // a theme picked with the toggle, set before the page paints so it doesn't flash
+  try { const theme = localStorage.getItem("theme"); if (theme) document.documentElement.dataset.theme = theme; } catch (e) {}
+</script>
+<script>
+  // count the page, not the query string, so the dashboard shows sections
+  // rather than every comparison (and never a name or birthday from life.html)
+  // no_onload: site.js counts the page once someone moves, touches, or types,
+  // which scrapers running a real browser don't
+  window.goatcounter = {
+    no_onload: true,
+    path: function() { return location.host + location.pathname },
+    title: "Crossovers"
+  }
+</script>
+<script data-goatcounter="https://sdball.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="wordmark" href="./">Further <i>From</i></a>
+    <p class="tagline">The days we get further from one moment than it was from another.</p>
+  </div>
+  <nav class="nav" aria-label="Pages">
+    <a href="./">Compare two moments</a>
+    <a href="crossovers.html" aria-current="page">Crossovers</a>
+    <a href="event.html">One moment</a>
+    <a href="anniversaries.html">Anniversaries</a>
+    <a href="people.html">People</a>
+    <a href="life.html">A lifetime</a>
+    <button class="theme-toggle" id="theme" type="button" hidden></button>
+  </nav>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+
+<div class="wrap">
+  <main class="card day" aria-labelledby="day-h">
+    <div class="day-controls">
+      <label class="whatif-label" for="day-in">Day</label>
+      <input class="search date-input" id="day-in" type="date">
+      <button class="btn small" type="button" id="prev" aria-label="The day before" aria-keyshortcuts="ArrowLeft">←</button>
+      <button class="btn small" type="button" id="next" aria-label="The day after" aria-keyshortcuts="ArrowRight">→</button>
+      <button class="btn small" type="button" id="today" hidden>Back to today</button>
+    </div>
+    <div class="chips" role="group" aria-label="Categories" id="chips"></div>
+    <div aria-live="polite">
+      <h1 class="headline" id="day-h">Crossovers</h1>
+      <div id="day-out">
+        <noscript><p>Further From does its date math in your browser, so it needs JavaScript.</p></noscript>
+      </div>
+    </div>
+    <div class="card-foot">
+      <button class="btn" type="button" id="copy">Copy link</button>
+      <span class="copied" id="copied" aria-live="polite"></span>
+    </div>
+  </main>
+
+  <div class="lower">
+    <section class="card" aria-labelledby="soon-h">
+      <h2 class="section" id="soon-h">Coming up</h2>
+      <p class="sub" id="soon-sub"></p>
+      <ol class="feed" id="soon"></ol>
+      <div class="card-foot" id="soon-foot" hidden>
+        <button class="btn" type="button" id="soon-more">Show more</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="passed-h">
+      <h2 class="section" id="passed-h">Recently passed</h2>
+      <p class="sub" id="passed-sub"></p>
+      <ol class="feed" id="passed"></ol>
+      <div class="card-foot" id="passed-foot" hidden>
+        <button class="btn" type="button" id="passed-more">Show more</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card about" aria-labelledby="about-h">
+    <h2 class="section" id="about-h">What's a crossover?</h2>
+    <p>Take two moments. The gap between them keeps the same length forever, but the later one keeps slipping further into the past. The crossover is the moment the later one is as far behind us as the earlier one was behind it. After that, we're further from it than it was from the other.</p>
+    <p>Every pair of events on the list has one. Pairs are measured at the looser of their two dates, so a pair with a year-only date crosses over sometime in a year, and lands at the end of it here. Pick any of them to see the whole comparison.</p>
+  </section>
+</div>
+
+<footer>
+  © <span id="year">2026</span> <a href="https://www.strangeleaflet.com">Stephen Ball</a>. Every day here has its own link.
+</footer>
+
+<script src="when.js"></script>
+<script src="site.js"></script>
+<script>
+  const W = window.When;
+  const { $, el, fill, short, isoDate, categoryChips, loadEvents, count } = window.Site;
+
+  // how many crossovers each list shows at first, and how many more "Show more" adds
+  const PAGE = 20;
+
+  let EVENTS = [];
+  // every pair of events that didn't happen at the same time, compared, with
+  // the first and last day its crossover covers
+  let CROSSOVERS = [];
+  // on is null for today
+  const state = { on: null, category: null, shown: { soon: PAGE, passed: PAGE } };
+
+  // ---------- Helpers ----------
+
+  const day = () => state.on || W.today();
+
+  // a link to the comparison, on the main page
+  function compareHref(c) {
+    return `./?${new URLSearchParams({ a: c.first.key, b: c.last.key })}`;
+  }
+
+  // "in 3 years, 2 months", "4 days ago", "this year", or "last month", from the day being shown
+  function fromDay(c) {
+    const on = day();
+    const diff = W.value(c.pivot, c.p) - W.value(on, c.p);
+    if (diff === 0) return ["this year", "this month", state.on ? "that day" : "today"][c.p];
+    if (c.p !== W.DAY && Math.abs(diff) === 1) return `${diff > 0 ? "next" : "last"} ${["year", "month"][c.p]}`;
+    return diff > 0 ? `in ${W.distance(c.pivot, on)}` : `${W.distance(c.pivot, on)} ago`;
+  }
+
+  // ---------- URL state ----------
+
+  function readUrl() {
+    const params = new URLSearchParams(location.search);
+    const t = W.parse(params.get("on") ?? "");
+    setDay(t && t.p === W.DAY ? t : null);
+    state.category = params.get("category");
+  }
+
+  function writeUrl() {
+    const params = new URLSearchParams();
+    if (state.on) params.set("on", isoDate(state.on));
+    if (state.category) params.set("category", state.category);
+    const q = params.toString();
+    history.replaceState(null, "", q ? `?${q}` : location.pathname);
+  }
+
+  // a day that's today goes back to following today
+  function setDay(t) {
+    state.on = t && W.value(t, W.DAY) !== W.value(W.today(), W.DAY) ? t : null;
+    $("day-in").value = isoDate(day());
+    $("today").hidden = !state.on;
+  }
+
+  // a new day or category starts the lists over at their first page
+  function changed() {
+    state.shown = { soon: PAGE, passed: PAGE };
+    writeUrl();
+    render();
+  }
+
+  function step(days) {
+    setDay({ p: W.DAY, ...W.fromDayNumber(W.value(day(), W.DAY) + days) });
+    changed();
+  }
+
+  // ---------- Categories ----------
+
+  function inCategory(x) {
+    return !state.category || x.c.first.category === state.category || x.c.last.category === state.category;
+  }
+
+  // the chips count events, as the picker's do, and a pair shows under the category of either event
+  function renderChips() {
+    const counts = new Map();
+    for (const e of EVENTS) counts.set(e.category, (counts.get(e.category) || 0) + 1);
+    if (!counts.has(state.category)) state.category = null;
+    fill($("chips"), categoryChips(counts, state.category, (cat) => {
+      state.category = cat;
+      if (cat) count(`crossovers/${cat}`, `${cat} crossovers`);
+      renderChips();
+      changed();
+    }));
+  }
+
+  // ---------- On this day ----------
+
+  function feedRow(c, note) {
+    return el("li", {}, el("a", { href: compareHref(c) },
+      el("time", {}, short(c.pivot), el("span", {}, note)),
+      el("span", { class: "feed-pair" }, el("b", {}, c.last.title), el("span", {}, " passes "), c.first.title)));
+  }
+
+  // in years and months, since a count of days that long doesn't read
+  const apart = (c) => `${c.p === W.DAY ? W.distance(c.first.when, c.last.when) : W.gapText(c.gap, c.p)} apart`;
+
+  // the crossovers dated to this very day, and the ones only known to this month
+  function renderDay() {
+    const on = day(), t = W.value(on, W.DAY), m = W.value(on, W.MONTH);
+    const shown = CROSSOVERS.filter(inCategory);
+    const hits = shown.filter((x) => x.c.p === W.DAY && x.start === t);
+    const month = shown.filter((x) => x.c.p === W.MONTH && W.value(x.c.pivot, W.MONTH) === m);
+    const words = state.on ? W.format(on) : W.monthDay(on);
+    const which = state.category ? ` with a ${state.category} event` : "";
+
+    $("day-h").textContent = state.on ? `Crossovers on ${W.format(on)}` : `Crossovers today, ${W.monthDay(on)}`;
+    fill($("day-out"),
+      el("p", { class: "status" }, hits.length
+        ? `${W.plural(hits.length, "pair")} of events${which} ${hits.length === 1 ? "crosses" : "cross"} over on ${words}. From then on, we're further from the later one than it was from the earlier one.`
+        : `No pair of events${which} crosses over on ${words}. The ones coming up are below.`),
+      hits.length ? el("ol", { class: "feed" }, hits.map((x) => feedRow(x.c, apart(x.c)))) : null,
+      month.length ? [
+        el("h3", { class: "feed-head" }, `Sometime in ${W.MONTHS[on.m - 1]} ${W.yearText(on.y)}`),
+        el("ol", { class: "feed" }, month.map((x) => feedRow(x.c, apart(x.c)))),
+      ] : null);
+    document.title = state.on ? `${W.format(on)} · Crossovers · Further From` : "Crossovers · Further From";
+  }
+
+  // ---------- Coming up and recently passed ----------
+
+  // a pair already on the day's list doesn't show again, but one only known to
+  // the year comes up at the end of that year
+  function renderFeeds() {
+    const on = day(), t = W.value(on, W.DAY), m = W.value(on, W.MONTH);
+    const onDay = (x) => (x.c.p === W.DAY && x.start === t) || (x.c.p === W.MONTH && W.value(x.c.pivot, W.MONTH) === m);
+    const shown = CROSSOVERS.filter((x) => inCategory(x) && !onDay(x));
+    const soon = shown.filter((x) => x.end >= t).sort((x, y) => x.end - y.end);
+    const passed = shown.filter((x) => x.end < t).sort((x, y) => y.end - x.end);
+    const after = state.on ? W.format(on) : "today";
+
+    $("soon-sub").textContent = `The next crossovers after ${after}.`;
+    $("passed-sub").textContent = `The ones we passed most recently before ${after}.`;
+    $("soon").replaceChildren(...soon.slice(0, state.shown.soon).map((x) => feedRow(x.c, fromDay(x.c))));
+    $("passed").replaceChildren(...passed.slice(0, state.shown.passed).map((x) => feedRow(x.c, fromDay(x.c))));
+    $("soon-foot").hidden = soon.length <= state.shown.soon;
+    $("passed-foot").hidden = passed.length <= state.shown.passed;
+  }
+
+  function render() {
+    renderDay();
+    renderFeeds();
+  }
+
+  // ---------- Events ----------
+
+  // a half-typed date reads as empty, so only a cleared field goes back to today
+  $("day-in").addEventListener("input", (e) => {
+    const t = W.parse(e.target.value);
+    if (!t && e.target.value) return;
+    setDay(t);
+    changed();
+  });
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+  $("today").addEventListener("click", () => { setDay(null); changed(); });
+
+  $("soon-more").addEventListener("click", () => { state.shown.soon += PAGE; renderFeeds(); });
+  $("passed-more").addEventListener("click", () => { state.shown.passed += PAGE; renderFeeds(); });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || !EVENTS.length) return;
+    if (e.target.matches("input, textarea, select")) return;
+    if (e.key === "ArrowLeft") step(-1);
+    else if (e.key === "ArrowRight") step(1);
+  });
+
+  $("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      $("copied").textContent = "Link copied.";
+    } catch {
+      $("copied").textContent = "Couldn't copy. The address bar has the link.";
+    }
+  });
+
+  // ---------- Start ----------
+
+  async function start() {
+    $("year").textContent = W.today().y;
+    readUrl();
+    try {
+      EVENTS = await loadEvents();
+    } catch (err) {
+      fill($("day-out"), el("p", { class: "status" }, "The events didn't load. Reload the page to try again."));
+      console.error(err);
+      return;
+    }
+    for (let i = 0; i < EVENTS.length; i++) {
+      for (let j = i + 1; j < EVENTS.length; j++) {
+        const c = W.compare(EVENTS[i], EVENTS[j]);
+        if (c.tense === "same") continue;
+        const [start, end] = W.span(c.pivot);
+        CROSSOVERS.push({ c, start, end });
+      }
+    }
+    renderChips();
+    writeUrl();
+    render();
+  }
+
+  start();
+</script>
+</body>
+</html>

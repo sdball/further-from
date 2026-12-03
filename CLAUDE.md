@@ -28,8 +28,9 @@ and the vetting scripts. This file covers what the README doesn't.
 
 ## The pages
 
-There are five pages: `public/index.html` (the comparison and everything
-around it), `public/event.html` (one event on its own),
+There are six pages: `public/index.html` (the comparison and everything
+around it), `public/crossovers.html` (the crossovers on the calendar),
+`public/event.html` (one event on its own),
 `public/anniversaries.html` (what happened on a day of the year),
 `public/people.html` (famous lifetimes), and `public/life.html` (someone's
 lifetime). Each has its markup and one inline script split into

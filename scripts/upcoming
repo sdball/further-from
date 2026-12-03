@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Print the next crossovers, picked the same way as the page's "upcoming" feed.
-// Usage: scripts/upcoming [count]   (default 12; the page shows 6)
+// Print the next crossovers, picked the same way as crossovers.html's "Coming up".
+// Usage: scripts/upcoming [count]   (default 12; the page shows 20 at first)
+// The page lists the ones on today, and in this month, above the rest, so they
+// come first here and not again in its "Coming up".
 
 const { readFileSync, readdirSync } = require("node:fs");
 const path = require("node:path");

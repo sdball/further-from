@@ -39,6 +39,7 @@
   </div>
   <nav class="nav" aria-label="Pages">
     <a href="./" aria-current="page">Compare two moments</a>
+    <a href="crossovers.html">Crossovers</a>
     <a href="event.html">One moment</a>
     <a href="anniversaries.html">Anniversaries</a>
     <a href="people.html">People</a>
@@ -83,28 +84,14 @@
     </section>
   </div>
 
-  <div class="lower">
-    <section class="card" aria-labelledby="soon-h" data-card="calendar">
-      <div class="card-head">
-        <h2 class="section" id="soon-h">Crossovers on the calendar</h2>
-        <button class="btn small focus-btn" type="button" data-focus="calendar">Focus</button>
-      </div>
-      <p class="sub">Every pair of events has a crossover. These are the next ones coming up, and the ones we passed most recently.</p>
-      <h3 class="feed-head">Coming up</h3>
-      <ol class="feed" id="upcoming"></ol>
-      <h3 class="feed-head">Recently passed</h3>
-      <ol class="feed" id="passed"></ol>
-    </section>
-
-    <section class="card" aria-labelledby="pairs-h" data-card="pairs">
-      <div class="card-head">
-        <h2 class="section" id="pairs-h">Interesting pairs</h2>
-        <button class="btn small focus-btn" type="button" data-focus="pairs">Focus</button>
-      </div>
-      <p class="sub">A few comparisons worth a look.</p>
-      <ul class="pairs" id="pairs"></ul>
-    </section>
-  </div>
+  <section class="card pairs-card" aria-labelledby="pairs-h" data-card="pairs">
+    <div class="card-head">
+      <h2 class="section" id="pairs-h">Interesting pairs</h2>
+      <button class="btn small focus-btn" type="button" data-focus="pairs">Focus</button>
+    </div>
+    <p class="sub">A few comparisons worth a look. <a href="crossovers.html">Crossovers</a> has the ones coming up on the calendar.</p>
+    <ul class="pairs" id="pairs"></ul>
+  </section>
 
   <section class="card about" aria-labelledby="about-h">
     <h2 class="section" id="about-h">How it works</h2>
@@ -122,7 +109,7 @@
 <script src="site.js"></script>
 <script>
   const W = window.When;
-  const { $, el, fill, cap, short, isoDate, fromNow, eventHref, sourceLink, copyButton, categoryChips, loadEvents, count, skipCount } = window.Site;
+  const { $, el, fill, cap, short, isoDate, eventHref, sourceLink, copyButton, categoryChips, loadEvents, count, skipCount } = window.Site;
 
   const PAIRS = [
     ["first-flight", "apollo-11-moon-landing"],
@@ -161,8 +148,6 @@
   const PRECISION_NOUN = ["year", "month", "day"];
 
   let EVENTS = [];
-  // every pair of events that didn't happen at the same time, compared
-  let COMPARISONS = [];
   const BY_KEY = new Map();
   // whatIf.on is null for today
   const state = { picks: [null, null], active: 1, filter: "", category: null, whatIf: { move: "last", on: null }, view: null };
@@ -564,23 +549,7 @@
     renderWhatIf();
   }
 
-  // ---------- Crossovers on the calendar ----------
-
-  function feedRow(c) {
-    return el("li", {}, el("a", { href: href(c.first.key, c.last.key), "data-pair": "" },
-      el("time", {}, short(c.pivot), el("span", {}, fromNow(c))),
-      el("span", { class: "feed-pair" }, el("b", {}, c.last.title), el("span", {}, " passes "), c.first.title)));
-  }
-
-  function renderFeeds() {
-    const today = W.today();
-    const t = W.dayNumber(today.y, today.m, today.d);
-    const all = COMPARISONS.map((c) => ({ c, span: W.span(c.pivot) }));
-    const upcoming = all.filter((x) => x.span[1] >= t).sort((x, y) => x.span[1] - y.span[1]).slice(0, 6);
-    const passed = all.filter((x) => x.span[1] < t).sort((x, y) => y.span[1] - x.span[1]).slice(0, 4);
-    $("upcoming").replaceChildren(...upcoming.map((x) => feedRow(x.c)));
-    $("passed").replaceChildren(...passed.map((x) => feedRow(x.c)));
-  }
+  // ---------- Interesting pairs ----------
 
   function renderPairs() {
     const items = PAIRS.map(([a, b]) => [BY_KEY.get(a), BY_KEY.get(b)]).filter(([a, b]) => a && b);
@@ -600,7 +569,6 @@
   const VIEWS = {
     comparison: "the comparison",
     "what-if": "What if",
-    calendar: "Crossovers on the calendar",
     pairs: "Interesting pairs",
   };
 
@@ -704,6 +672,11 @@
   // ---------- Start ----------
 
   async function start() {
+    // the calendar card has its own page now, so links to it go there
+    if (new URLSearchParams(location.search).get("view") === "calendar") {
+      location.replace("crossovers.html");
+      return;
+    }
     $("year").textContent = W.today().y;
     $("whatif-on").value = isoDate(W.today());
     try {
@@ -717,12 +690,6 @@
       return;
     }
     for (const e of EVENTS) BY_KEY.set(e.key, e);
-    for (let i = 0; i < EVENTS.length; i++) {
-      for (let j = i + 1; j < EVENTS.length; j++) {
-        const c = W.compare(EVENTS[i], EVENTS[j]);
-        if (c.tense !== "same") COMPARISONS.push(c);
-      }
-    }
 
     readUrl();
     const asked = new URLSearchParams(location.search);
@@ -731,7 +698,6 @@
       writeUrl(false);
     }
     renderChips();
-    renderFeeds();
     renderPairs();
     render();
   }
