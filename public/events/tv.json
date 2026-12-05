@@ -205,5 +205,32 @@
     "category": "tv",
     "description": "The last part of the sixth season finished the show after 65 episodes.",
     "source": "https://en.wikipedia.org/wiki/Cobra_Kai"
+  },
+  {
+    "key": "astronomy-club-formed",
+    "date": "2013",
+    "title": "Astronomy Club forms at the Upright Citizens Brigade",
+    "phrase": "the founding of the Astronomy Club comedy troupe",
+    "category": "tv",
+    "description": "A group of Black performers at the Upright Citizens Brigade formed Astronomy Club, the improv theater's first all-Black house team. Founding member Keisha Zollar had been UCB's diversity coordinator in New York since 2010, a job that paid her in free classes.",
+    "source": "https://en.wikipedia.org/wiki/Keisha_Zollar"
+  },
+  {
+    "key": "astronomy-club-premiere",
+    "date": "2019-12-06",
+    "title": "Premiere of Astronomy Club: The Sketch Show",
+    "phrase": "the premiere of Astronomy Club: The Sketch Show",
+    "category": "tv",
+    "description": "One of the best sketch comedy shows ever made. Shawtane Bowen, Jonathan Braylock, Ray Cordova, James III, Caroline Martin, Jerah Milligan, Monique Moses, and Keisha Zollar wrote and starred in six episodes of sketches about Black life and media portrayal, stitched together with a fake reality show about the eight of them living in the Astronomy Clubhouse. It has 100% on Rotten Tomatoes, which is the correct score.",
+    "source": "https://en.wikipedia.org/wiki/Astronomy_Club:_The_Sketch_Show"
+  },
+  {
+    "key": "astronomy-club-canceled",
+    "date": "2020-06-03",
+    "title": "Netflix cancels Astronomy Club",
+    "phrase": "Netflix's cancellation of Astronomy Club",
+    "category": "tv",
+    "description": "Kenya Barris produced it as part of his $100 million development deal with Netflix, and Netflix canceled it after one season anyway, less than six months after it premiered. Six perfect episodes is all we get because sometimes Netflix makes very poor choices.",
+    "source": "https://en.wikipedia.org/wiki/Astronomy_Club:_The_Sketch_Show#Cancellation"
   }
 ]
