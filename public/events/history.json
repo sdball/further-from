@@ -198,6 +198,51 @@
     "source": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"
   },
   {
+    "key": "executive-order-9066",
+    "date": "1942-02-19",
+    "title": "Roosevelt signs Executive Order 9066",
+    "phrase": "Roosevelt signing Executive Order 9066",
+    "category": "history",
+    "description": "It let the military clear people from the West Coast, and the orders that followed named everyone of Japanese ancestry. About 112,000 people were forced from their homes into camps, and more than two-thirds of them were American citizens. In 1988 the United States apologized and paid $20,000 to each survivor.",
+    "source": "https://en.wikipedia.org/wiki/Executive_Order_9066"
+  },
+  {
+    "key": "navajo-code-talkers-sworn-in",
+    "date": "1942-05-04",
+    "title": "First Navajo code talkers sworn in",
+    "phrase": "the first Navajo code talkers being sworn in",
+    "category": "history",
+    "description": "Twenty-nine Navajo men joined the Marines at Fort Wingate, an old Army fort turned into a government boarding school for Native children, the kind of school that punished children for speaking their own languages. In Navajo they built a code, with words like \"iron fish\" for submarine, that was never broken. Their signal officer at Iwo Jima said the Marines would never have taken it without them.",
+    "source": "https://en.wikipedia.org/wiki/Code_talker"
+  },
+  {
+    "key": "v-e-day",
+    "date": "1945-05-08",
+    "title": "V-E Day: Germany surrenders",
+    "phrase": "V-E Day",
+    "category": "history",
+    "description": "The Allies accepted Nazi Germany's unconditional surrender, ending World War II in Europe. It took effect at 11:01 p.m. in Central Europe, already May 9 in Moscow, so Russia and several other former Soviet states celebrate a day later.",
+    "source": "https://en.wikipedia.org/wiki/Victory_in_Europe_Day"
+  },
+  {
+    "key": "surrender-of-japan",
+    "date": "1945-09-02",
+    "title": "Japan signs its surrender, ending World War II",
+    "phrase": "Japan signing its surrender",
+    "category": "history",
+    "description": "Emperor Hirohito had announced the surrender on the radio on August 15, after army hardliners failed in a coup to stop it. Japanese officials signed it aboard the USS Missouri in Tokyo Bay, surrounded by about 250 Allied ships.",
+    "source": "https://en.wikipedia.org/wiki/Surrender_of_Japan"
+  },
+  {
+    "key": "united-nations-founded",
+    "date": "1945-10-24",
+    "title": "United Nations founded",
+    "phrase": "the founding of the United Nations",
+    "category": "history",
+    "description": "The UN came into being when the US, the UK, France, the Soviet Union, China, and most of the other signers ratified the Charter drawn up in San Francisco that spring. It replaced the League of Nations, which the United States never joined. Its first General Assembly met in London in January 1946, with 51 nations.",
+    "source": "https://en.wikipedia.org/wiki/United_Nations"
+  },
+  {
     "key": "i-have-a-dream-speech",
     "date": "1963-08-28",
     "title": "Martin Luther King Jr.'s \"I Have a Dream\" speech",
