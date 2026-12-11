@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Print the next crossovers, picked the same way as crossovers.html's "Coming up".
 // Usage: scripts/upcoming [count]   (default 12; the page shows 20 at first)
-// The page lists the ones on today, and in this month, above the rest, so they
-// come first here and not again in its "Coming up".
+// Like the page, it leaves out pairs only dated to a month or a year. The page
+// lists the ones on today above the rest, so they come first here and not again
+// in its "Coming up".
 
 const { readFileSync, readdirSync } = require("node:fs");
 const path = require("node:path");
@@ -31,9 +32,9 @@ const all = [];
 for (let i = 0; i < events.length; i++) {
   for (let j = i + 1; j < events.length; j++) {
     const c = W.compare(events[i], events[j]);
-    if (c.tense !== "same") all.push({ c, end: W.span(c.pivot)[1] });
+    if (c.tense !== "same" && c.p === W.DAY) all.push({ c, at: W.value(c.pivot, W.DAY) });
   }
 }
-for (const { c } of all.filter((x) => x.end >= t).sort((a, b) => a.end - b.end).slice(0, count)) {
+for (const { c } of all.filter((x) => x.at >= t).sort((a, b) => a.at - b.at).slice(0, count)) {
   console.log(W.format(c.pivot).padEnd(20), c.last.title, "passes", c.first.title);
 }

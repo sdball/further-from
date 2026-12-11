@@ -9,7 +9,7 @@ pushing to `main` deploys it to GitHub Pages.
 
 ```
 public/index.html    the main page: comparison, picker, what if, interesting pairs
-public/crossovers.html  the crossovers on the calendar: on a day, coming up, and recently passed
+public/crossovers.html  the crossovers on the calendar: on a day, coming up, recently passed, and sometime this month or year
 public/event.html    one event: its details, the events nearest it, and its crossovers with every other event
 public/anniversaries.html  what happened on a day of the year, and the anniversaries coming up
 public/people.html   famous people, their birthdays, and when they'll have been gone as long as they lived
@@ -111,7 +111,9 @@ of those cards has a Focus button, and Escape shows everything again. The old
 `crossovers.html` lists the crossovers on the calendar: the pairs that cross
 over today (or `?on=2026-12-25`), the ones coming up after it, and the ones
 passed most recently. `?category=space` keeps only the pairs with a space event
-in them. Pairs measured to the year land at the end of their year.
+in them. Those lists only have pairs dated to the day. Pairs measured to the
+month or the year have lists of their own below, for the month and year of the
+day being shown.
 
 `event.html?e=arpanet-first-message` is the page for one event: its details and
 anniversary, the events closest to it in time, others on the same day of the

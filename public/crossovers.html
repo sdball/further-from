@@ -91,10 +91,31 @@
     </section>
   </div>
 
+  <!-- the pairs whose crossovers are only known to the month or the year -->
+  <div class="lower">
+    <section class="card" aria-labelledby="in-month-h">
+      <h2 class="section" id="in-month-h">Sometime this month</h2>
+      <p class="sub" id="in-month-sub"></p>
+      <ol class="feed" id="in-month"></ol>
+      <div class="card-foot" id="in-month-foot" hidden>
+        <button class="btn" type="button" id="in-month-more">Show more</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="in-year-h">
+      <h2 class="section" id="in-year-h">Sometime this year</h2>
+      <p class="sub" id="in-year-sub"></p>
+      <ol class="feed" id="in-year"></ol>
+      <div class="card-foot" id="in-year-foot" hidden>
+        <button class="btn" type="button" id="in-year-more">Show more</button>
+      </div>
+    </section>
+  </div>
+
   <section class="card about" aria-labelledby="about-h">
     <h2 class="section" id="about-h">What's a crossover?</h2>
     <p>Take two moments. The gap between them keeps the same length forever, but the later one keeps slipping further into the past. The crossover is the moment the later one is as far behind us as the earlier one was behind it. After that, we're further from it than it was from the other.</p>
-    <p>Every pair of events on the list has one. Pairs are measured at the looser of their two dates, so a pair with a year-only date crosses over sometime in a year, and lands at the end of it here. Pick any of them to see the whole comparison.</p>
+    <p>Every pair of events on the list has one. Pairs are measured at the looser of their two dates, so a pair with a year-only date crosses over sometime in a year, and a pair with a month-only date sometime in a month. Those have their own lists here, for the month and year of the day you're looking at. Pick any of them to see the whole comparison.</p>
   </section>
 </div>
 
@@ -113,27 +134,30 @@
 
   let EVENTS = [];
   // every pair of events that didn't happen at the same time, compared, with
-  // the first and last day its crossover covers
+  // its crossover's value at the pair's precision (the day, month, or year)
   let CROSSOVERS = [];
   // on is null for today
-  const state = { on: null, category: null, shown: { soon: PAGE, passed: PAGE } };
+  const state = { on: null, category: null, shown: firstPages() };
 
   // ---------- Helpers ----------
 
   const day = () => state.on || W.today();
+
+  // how many rows each list is showing, by the list's id
+  function firstPages() {
+    return { soon: PAGE, passed: PAGE, "in-month": PAGE, "in-year": PAGE };
+  }
 
   // a link to the comparison, on the main page
   function compareHref(c) {
     return `./?${new URLSearchParams({ a: c.first.key, b: c.last.key })}`;
   }
 
-  // "in 3 years, 2 months", "4 days ago", "this year", or "last month", from the day being shown
+  // "in 3 days", "4 months ago", from the day being shown
   function fromDay(c) {
     const on = day();
-    const diff = W.value(c.pivot, c.p) - W.value(on, c.p);
-    if (diff === 0) return ["this year", "this month", state.on ? "that day" : "today"][c.p];
-    if (c.p !== W.DAY && Math.abs(diff) === 1) return `${diff > 0 ? "next" : "last"} ${["year", "month"][c.p]}`;
-    return diff > 0 ? `in ${W.distance(c.pivot, on)}` : `${W.distance(c.pivot, on)} ago`;
+    const text = W.distance(c.pivot, on);
+    return W.value(c.pivot, W.DAY) > W.value(on, W.DAY) ? `in ${text}` : `${text} ago`;
   }
 
   // ---------- URL state ----------
@@ -162,7 +186,7 @@
 
   // a new day or category starts the lists over at their first page
   function changed() {
-    state.shown = { soon: PAGE, passed: PAGE };
+    state.shown = firstPages();
     writeUrl();
     render();
   }
@@ -193,60 +217,78 @@
 
   // ---------- On this day ----------
 
-  function feedRow(c, note) {
+  // the lead is a date, or how far apart the two events are
+  function feedRow(c, lead, note) {
     return el("li", {}, el("a", { href: compareHref(c) },
-      el("time", {}, short(c.pivot), el("span", {}, note)),
+      el("span", { class: "feed-lead" }, lead, el("span", {}, note)),
       el("span", { class: "feed-pair" }, el("b", {}, c.last.title), el("span", {}, " passes "), c.first.title)));
   }
 
-  // in years and months, since a count of days that long doesn't read
-  const apart = (c) => `${c.p === W.DAY ? W.distance(c.first.when, c.last.when) : W.gapText(c.gap, c.p)} apart`;
+  const which = () => (state.category ? ` with a ${state.category} event` : "");
 
-  // the crossovers dated to this very day, and the ones only known to this month
-  function renderDay() {
-    const on = day(), t = W.value(on, W.DAY), m = W.value(on, W.MONTH);
-    const shown = CROSSOVERS.filter(inCategory);
-    const hits = shown.filter((x) => x.c.p === W.DAY && x.start === t);
-    const month = shown.filter((x) => x.c.p === W.MONTH && W.value(x.c.pivot, W.MONTH) === m);
+  // the crossovers dated to this very day, and a way down to the ones that aren't
+  function renderDay(hits, month, year) {
+    const on = day();
     const words = state.on ? W.format(on) : W.monthDay(on);
-    const which = state.category ? ` with a ${state.category} event` : "";
+    const loose = [
+      month.length ? el("a", { href: "#in-month-h" }, `${month.length} sometime in ${W.MONTHS[on.m - 1]}`) : null,
+      year.length ? el("a", { href: "#in-year-h" }, `${year.length} sometime in ${W.yearText(on.y)}`) : null,
+    ].filter(Boolean);
 
     $("day-h").textContent = state.on ? `Crossovers on ${W.format(on)}` : `Crossovers today, ${W.monthDay(on)}`;
     fill($("day-out"),
       el("p", { class: "status" }, hits.length
-        ? `${W.plural(hits.length, "pair")} of events${which} ${hits.length === 1 ? "crosses" : "cross"} over on ${words}. From then on, we're further from the later one than it was from the earlier one.`
-        : `No pair of events${which} crosses over on ${words}. The ones coming up are below.`),
-      hits.length ? el("ol", { class: "feed" }, hits.map((x) => feedRow(x.c, apart(x.c)))) : null,
-      month.length ? [
-        el("h3", { class: "feed-head" }, `Sometime in ${W.MONTHS[on.m - 1]} ${W.yearText(on.y)}`),
-        el("ol", { class: "feed" }, month.map((x) => feedRow(x.c, apart(x.c)))),
-      ] : null);
+        ? `${W.plural(hits.length, "pair")} of events${which()} ${hits.length === 1 ? "crosses" : "cross"} over on ${words}. From then on, we're further from the later one than it was from the earlier one.`
+        : `No pair of events${which()} crosses over on ${words}. The ones coming up are below.`),
+      // in years and months, since a count of days that long doesn't read
+      hits.length ? el("ol", { class: "feed" }, hits.map(({ c }) =>
+        feedRow(c, short(c.pivot), `${W.distance(c.first.when, c.last.when)} apart`))) : null,
+      loose.length ? el("p", { class: "loose" }, "Also ", loose[0], loose[1] ? [" and ", loose[1]] : null, ".") : null);
     document.title = state.on ? `${W.format(on)} · Crossovers · Further From` : "Crossovers · Further From";
   }
 
-  // ---------- Coming up and recently passed ----------
+  // ---------- The lists ----------
 
-  // a pair already on the day's list doesn't show again, but one only known to
-  // the year comes up at the end of that year
-  function renderFeeds() {
-    const on = day(), t = W.value(on, W.DAY), m = W.value(on, W.MONTH);
-    const onDay = (x) => (x.c.p === W.DAY && x.start === t) || (x.c.p === W.MONTH && W.value(x.c.pivot, W.MONTH) === m);
-    const shown = CROSSOVERS.filter((x) => inCategory(x) && !onDay(x));
-    const soon = shown.filter((x) => x.end >= t).sort((x, y) => x.end - y.end);
-    const passed = shown.filter((x) => x.end < t).sort((x, y) => y.end - x.end);
-    const after = state.on ? W.format(on) : "today";
+  // a list's rows so far, and its "Show more"
+  function renderFeed(id, list, row) {
+    $(id).replaceChildren(...list.slice(0, state.shown[id]).map(({ c }) => row(c)));
+    $(`${id}-foot`).hidden = list.length <= state.shown[id];
+  }
 
-    $("soon-sub").textContent = `The next crossovers after ${after}.`;
-    $("passed-sub").textContent = `The ones we passed most recently before ${after}.`;
-    $("soon").replaceChildren(...soon.slice(0, state.shown.soon).map((x) => feedRow(x.c, fromDay(x.c))));
-    $("passed").replaceChildren(...passed.slice(0, state.shown.passed).map((x) => feedRow(x.c, fromDay(x.c))));
-    $("soon-foot").hidden = soon.length <= state.shown.soon;
-    $("passed-foot").hidden = passed.length <= state.shown.passed;
+  // only the crossovers dated to the day, since a year's worth of loosely
+  // dated ones would all land on its last day and bury the rest
+  function renderNearby(soon, passed) {
+    const after = state.on ? W.format(day()) : "today";
+    const row = (c) => feedRow(c, short(c.pivot), fromDay(c));
+    $("soon-sub").textContent = soon.length ? `The next crossovers after ${after}.` : `No crossovers${which()} after ${after}.`;
+    $("passed-sub").textContent = passed.length ? `The ones we passed most recently before ${after}.` : `No crossovers${which()} before ${after}.`;
+    renderFeed("soon", soon, row);
+    renderFeed("passed", passed, row);
+  }
+
+  // the crossovers only known to the month or the year the day is in
+  function renderLoose(id, p, list) {
+    const when = W.format({ ...day(), p });
+    $(`${id}-h`).textContent = `Sometime in ${when}`;
+    $(`${id}-sub`).textContent = list.length
+      ? `${W.plural(list.length, "pair")} of events${which()}, dated only to the ${["year", "month"][p]}. Closest together first.`
+      : `No pair of events${which()} is dated only to this ${["year", "month"][p]}.`;
+    renderFeed(id, list, (c) => feedRow(c, W.gapText(c.gap, p), "apart"));
   }
 
   function render() {
-    renderDay();
-    renderFeeds();
+    const on = day(), t = W.value(on, W.DAY);
+    const shown = CROSSOVERS.filter(inCategory);
+    const dated = shown.filter((x) => x.c.p === W.DAY);
+    const within = (p) => shown.filter((x) => x.c.p === p && x.at === W.value(on, p)).sort((x, y) => x.c.gap - y.c.gap);
+    const month = within(W.MONTH), year = within(W.YEAR);
+
+    renderDay(dated.filter((x) => x.at === t), month, year);
+    renderNearby(
+      dated.filter((x) => x.at > t).sort((x, y) => x.at - y.at),
+      dated.filter((x) => x.at < t).sort((x, y) => y.at - x.at));
+    renderLoose("in-month", W.MONTH, month);
+    renderLoose("in-year", W.YEAR, year);
   }
 
   // ---------- Events ----------
@@ -262,8 +304,9 @@
   $("next").addEventListener("click", () => step(1));
   $("today").addEventListener("click", () => { setDay(null); changed(); });
 
-  $("soon-more").addEventListener("click", () => { state.shown.soon += PAGE; renderFeeds(); });
-  $("passed-more").addEventListener("click", () => { state.shown.passed += PAGE; renderFeeds(); });
+  for (const id of Object.keys(state.shown)) {
+    $(`${id}-more`).addEventListener("click", () => { state.shown[id] += PAGE; render(); });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey || !EVENTS.length) return;
@@ -297,8 +340,7 @@
       for (let j = i + 1; j < EVENTS.length; j++) {
         const c = W.compare(EVENTS[i], EVENTS[j]);
         if (c.tense === "same") continue;
-        const [start, end] = W.span(c.pivot);
-        CROSSOVERS.push({ c, start, end });
+        CROSSOVERS.push({ c, at: W.value(c.pivot, c.p) });
       }
     }
     renderChips();

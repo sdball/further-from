@@ -498,8 +498,8 @@ a.row { text-decoration: none; }
 }
 .feed li:last-child a { border-bottom: 0; }
 .feed a:hover .feed-pair b { text-decoration: underline; text-decoration-color: var(--last); }
-.feed time { font: 500 0.82rem/1.45 var(--mono); color: var(--pivot); }
-.feed time span { display: block; color: var(--muted); font-weight: 400; }
+.feed time, .feed-lead { font: 500 0.82rem/1.45 var(--mono); color: var(--pivot); }
+.feed time span, .feed-lead span { display: block; color: var(--muted); font-weight: 400; }
 .feed-pair { font-size: 0.95rem; line-height: 1.4; }
 .feed-pair b { font-weight: 600; }
 .feed-pair span { color: var(--muted); }
@@ -582,6 +582,7 @@ a.life-row:hover { background: var(--paper); }
 .day .stop { --stop-color: var(--pivot); padding-bottom: 1.5rem; }
 .day .stop:last-child { padding-bottom: 0; }
 .day h3.feed-head { margin-top: 2rem; }
+.day .loose { margin: 1rem 0 0; color: var(--muted); font-size: 0.95rem; }
 
 /* ---------- One moment ---------- */
 
