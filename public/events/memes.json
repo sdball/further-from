@@ -36,6 +36,15 @@
     "source": "https://en.wikipedia.org/wiki/Hampster_Dance"
   },
   {
+    "key": "schfifty-five",
+    "date": "1999",
+    "title": "Gröûp X's \"Schfifty-Five\"",
+    "phrase": "\"Schfifty-Five\"",
+    "category": "memes",
+    "description": "Gröûp X, a comedy band from Georgia, performed as \"Arabian rap sensations\": a caricature of Arab men with mangled English and a grudge against America. Their song went around the web as a Flash video made by a fan, backtothefuture, and the made-up number stuck.",
+    "source": "https://www.albinoblacksheep.com/flash/schfiftyfive"
+  },
+  {
     "key": "all-your-base-video",
     "date": "2001-02-16",
     "title": "\"All your base are belong to us\" video posted",
@@ -52,6 +61,15 @@
     "category": "memes",
     "description": "Ghyslain Raza, 14, filmed himself swinging a golf ball retriever like Darth Maul's lightsaber and left the tape at school. He never meant anyone to see it, but a schoolmate found the tape and it went online. The ridicule was cruel enough that he left school for private tutoring. He has since spoken out about cyberbullying.",
     "source": "https://en.wikipedia.org/wiki/Star_Wars_Kid"
+  },
+  {
+    "key": "end-of-the-world-video",
+    "date": "2003-10-30",
+    "title": "\"The End of the World\" video posted",
+    "phrase": "\"The End of the World\" video",
+    "category": "memes",
+    "description": "Jason Windsor's minute-and-a-half Flash cartoon on Albino Blacksheep starts with \"Hokay, so here's the Earth\" and ends with the whole world nuked into a nuclear winter, one country at a time. It was one of the earliest viral videos. In 2018 Windsor made a sequel, \"End of ze World ...Probably for Real This Time.\"",
+    "source": "https://en.wikipedia.org/wiki/The_End_of_the_World_(video)"
   },
   {
     "key": "numa-numa-dance",
