@@ -628,5 +628,14 @@
     "category": "videogames",
     "description": "Thirteen years after Grand Theft Auto V, and after two delays, Rockstar returned to a Vice City in Leonida, its version of Florida. Day-one sales reached $3.79 billion, the biggest entertainment launch in history.",
     "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI"
+  },
+  {
+    "key": "pokemon-go-launch",
+    "date": "2016-07-06",
+    "title": "Pokémon Go launches",
+    "phrase": "the launch of Pokémon Go",
+    "category": "videogames",
+    "description": "Niantic's mobile game sent players out to catch Pokémon at real-world locations using their phones' GPS. It helped popularize location-based augmented reality.",
+    "source": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go"
   }
 ]
