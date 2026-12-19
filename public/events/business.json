@@ -16,5 +16,14 @@
     "category": "business",
     "description": "Opening day went so badly that it became known as \"Black Sunday.\"",
     "source": "https://en.wikipedia.org/wiki/Disneyland"
+  },
+  {
+    "key": "enron-bankruptcy",
+    "date": "2001-12-02",
+    "title": "Enron files for bankruptcy",
+    "phrase": "the collapse of Enron",
+    "category": "business",
+    "description": "Enron, a Houston energy company, filed for bankruptcy after a scandal over its accounting practices. Thousands of employees lost their jobs and retirement savings, and Congress passed the Sarbanes–Oxley Act the next year.",
+    "source": "https://en.wikipedia.org/wiki/Enron"
   }
 ]

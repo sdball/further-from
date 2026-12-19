@@ -763,5 +763,77 @@
     "category": "history",
     "description": "The U.S. House of Representatives voted to impeach President Bill Clinton on charges of perjury and obstruction of justice. Two other articles of impeachment failed to pass.",
     "source": "https://en.wikipedia.org/wiki/Impeachment_of_Bill_Clinton"
+  },
+  {
+    "key": "chernobyl-disaster",
+    "date": "1986-04-26",
+    "title": "Chernobyl disaster",
+    "phrase": "the Chernobyl disaster",
+    "category": "history",
+    "description": "A safety test at Reactor 4 of the Chernobyl nuclear power plant in the Soviet Union went wrong, causing an explosion and fire. The accident killed dozens of people directly and spread radioactive material into the environment. The city of Pripyat was abandoned, and an exclusion zone was set up around the plant.",
+    "source": "https://en.wikipedia.org/wiki/Chernobyl_disaster"
+  },
+  {
+    "key": "september-11-attacks",
+    "date": "2001-09-11",
+    "title": "September 11 attacks",
+    "phrase": "the September 11 attacks",
+    "category": "history",
+    "description": "Hijackers crashed airliners into the World Trade Center towers and the Pentagon, and a fourth plane came down in a field in Pennsylvania. Nearly 3,000 people died, and the attacks shaped two decades of U.S. foreign and security policy.",
+    "source": "https://en.wikipedia.org/wiki/September_11_attacks"
+  },
+  {
+    "key": "great-fire-of-london",
+    "date": "1666-09",
+    "title": "Great Fire of London",
+    "phrase": "the Great Fire of London",
+    "category": "history",
+    "description": "A fire that began in a bakery on Pudding Lane burned for days and destroyed much of the medieval City of London, including Old St Paul's Cathedral. The death toll is generally thought to have been small, and the city was rebuilt afterward.",
+    "source": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+  },
+  {
+    "key": "vesuvius-erupts-pompeii",
+    "date": "79",
+    "title": "Mount Vesuvius erupts and buries Pompeii",
+    "phrase": "the eruption of Mount Vesuvius that buried Pompeii",
+    "category": "history",
+    "description": "Mount Vesuvius buried the Roman towns of Pompeii and Herculaneum under ash and pumice. Excavations have since revealed much of the towns and the lives of the people in them, and Pliny the Younger's letters are an eyewitness account of the eruption.",
+    "source": "https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD"
+  },
+  {
+    "key": "who-declares-covid-19-pandemic",
+    "date": "2020-03-11",
+    "title": "WHO declares COVID-19 a pandemic",
+    "phrase": "the WHO's declaration of the COVID-19 pandemic",
+    "category": "history",
+    "description": "The World Health Organization assessed COVID-19 as having become a pandemic. Lockdowns, closures, and mask mandates soon followed across much of the world.",
+    "source": "https://en.wikipedia.org/wiki/COVID-19_pandemic"
+  },
+  {
+    "key": "january-6-capitol-attack",
+    "date": "2021-01-06",
+    "title": "January 6 United States Capitol attack",
+    "phrase": "the January 6 attack on the U.S. Capitol",
+    "category": "history",
+    "description": "A mob of supporters of President Donald Trump stormed the Capitol as Congress met to count the electoral votes of the 2020 election. Congress resumed that evening and finished the count early on January 7, and Joe Biden took office on January 20.",
+    "source": "https://en.wikipedia.org/wiki/January_6_United_States_Capitol_attack"
+  },
+  {
+    "key": "battle-of-midway",
+    "date": "1942-06-04",
+    "title": "Battle of Midway",
+    "phrase": "the Battle of Midway",
+    "category": "history",
+    "description": "Six months after Pearl Harbor, U.S. Navy aircraft sank four Japanese fleet carriers near Midway Atoll in a decisive defeat. It is widely considered a turning point in the war in the Pacific.",
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Midway"
+  },
+  {
+    "key": "battle-of-bosworth-field",
+    "date": "1485",
+    "title": "Battle of Bosworth Field",
+    "phrase": "the Battle of Bosworth Field",
+    "category": "history",
+    "description": "King Richard III was killed at Bosworth Field, and Henry Tudor took the crown as Henry VII, founding the Tudor dynasty. Richard's body was lost until archaeologists found a skeleton under a Leicester car park in 2012.",
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Bosworth_Field"
   }
 ]
