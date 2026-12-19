@@ -754,5 +754,14 @@
     "category": "history",
     "description": "Britain returned Hong Kong to China, ending 156 years of British rule that began when it took Hong Kong Island in the First Opium War. China promised the city \"one country, two systems.\"",
     "source": "https://en.wikipedia.org/wiki/Handover_of_Hong_Kong"
+  },
+  {
+    "key": "bill-clinton-impeached",
+    "date": "1998-12-19",
+    "title": "Bill Clinton impeached",
+    "phrase": "the impeachment of Bill Clinton",
+    "category": "history",
+    "description": "The U.S. House of Representatives voted to impeach President Bill Clinton on charges of perjury and obstruction of justice. Two other articles of impeachment failed to pass.",
+    "source": "https://en.wikipedia.org/wiki/Impeachment_of_Bill_Clinton"
   }
 ]
