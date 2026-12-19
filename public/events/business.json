@@ -25,5 +25,50 @@
     "category": "business",
     "description": "Enron, a Houston energy company, filed for bankruptcy after a scandal over its accounting practices. Thousands of employees lost their jobs and retirement savings, and Congress passed the Sarbanes–Oxley Act the next year.",
     "source": "https://en.wikipedia.org/wiki/Enron"
+  },
+  {
+    "key": "netflix-founded",
+    "date": "1997-08-29",
+    "title": "Netflix founded",
+    "phrase": "the founding of Netflix",
+    "category": "business",
+    "description": "Marc Randolph and Reed Hastings founded Netflix in Scotts Valley, California, as a DVD rental service that sent movies by mail. It grew into the most-subscribed streaming service in the world.",
+    "source": "https://en.wikipedia.org/wiki/Netflix"
+  },
+  {
+    "key": "microsoft-founded",
+    "date": "1975-04-04",
+    "title": "Microsoft founded",
+    "phrase": "the founding of Microsoft",
+    "category": "business",
+    "description": "Childhood friends Bill Gates and Paul Allen started Microsoft to sell BASIC interpreters for the Altair 8800. It went on to dominate PC software with MS-DOS and Windows.",
+    "source": "https://en.wikipedia.org/wiki/Microsoft"
+  },
+  {
+    "key": "starbucks-founded",
+    "date": "1971-03-30",
+    "title": "Starbucks founded",
+    "phrase": "the founding of Starbucks",
+    "category": "business",
+    "description": "Jerry Baldwin, Zev Siegl, and Gordon Bowker opened the first Starbucks in Seattle, at first as a coffee bean wholesaler.",
+    "source": "https://en.wikipedia.org/wiki/Starbucks"
+  },
+  {
+    "key": "steve-jobs-leaves-apple",
+    "date": "1985-09",
+    "title": "Steve Jobs leaves Apple",
+    "phrase": "Steve Jobs's departure from Apple",
+    "category": "business",
+    "description": "After a long power struggle with the board and CEO John Sculley, Steve Jobs resigned from Apple, the company he co-founded, and started NeXT. He came back in 1997 as CEO.",
+    "source": "https://en.wikipedia.org/wiki/Steve_Jobs"
+  },
+  {
+    "key": "sam-altman-removed-from-openai",
+    "date": "2023-11-17",
+    "title": "Sam Altman ousted from OpenAI",
+    "phrase": "the ousting of Sam Altman from OpenAI",
+    "category": "business",
+    "description": "OpenAI's board removed co-founder and CEO Sam Altman, saying it no longer had confidence in his ability to lead. After most of the staff threatened to quit, he was reinstated on November 22.",
+    "source": "https://en.wikipedia.org/wiki/Removal_of_Sam_Altman"
   }
 ]
