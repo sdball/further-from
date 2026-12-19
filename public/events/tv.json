@@ -232,5 +232,23 @@
     "category": "tv",
     "description": "Kenya Barris produced it as part of his $100 million development deal with Netflix, and Netflix canceled it after one season anyway, less than six months after it premiered. Six perfect episodes is all we get because sometimes Netflix makes very poor choices.",
     "source": "https://en.wikipedia.org/wiki/Astronomy_Club:_The_Sketch_Show#Cancellation"
+  },
+  {
+    "key": "seinfeld-premieres",
+    "date": "1989-07-05",
+    "title": "Premiere of Seinfeld",
+    "phrase": "the premiere of Seinfeld",
+    "category": "tv",
+    "description": "NBC aired a pilot called The Seinfeld Chronicles, which tested poorly with audiences at first. The show about nothing grew into one of the most popular sitcoms of the 1990s.",
+    "source": "https://en.wikipedia.org/wiki/Seinfeld"
+  },
+  {
+    "key": "simpsons-premieres",
+    "date": "1989-12-17",
+    "title": "Premiere of The Simpsons",
+    "phrase": "the premiere of The Simpsons",
+    "category": "tv",
+    "description": "After years as shorts on The Tracey Ullman Show, the Simpsons got their own half-hour series on Fox. It became the longest-running American animated series, sitcom, and scripted primetime series.",
+    "source": "https://en.wikipedia.org/wiki/The_Simpsons"
   }
 ]

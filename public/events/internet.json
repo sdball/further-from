@@ -232,5 +232,14 @@
     "category": "internet",
     "description": "University of Virginia roommates Steve Huffman and Alexis Ohanian started it in Y Combinator's first class. The site looked empty at first, so they made hundreds of fake users to post from. Call it Usenet with upvotes.",
     "source": "https://en.wikipedia.org/wiki/Reddit"
+  },
+  {
+    "key": "instagram-launches",
+    "date": "2010-10-06",
+    "title": "Instagram launches",
+    "phrase": "the launch of Instagram",
+    "category": "internet",
+    "description": "Kevin Systrom and Mike Krieger released their photo-sharing app for the iPhone, with every photo cropped to a square. Facebook bought it in 2012 for about $1 billion.",
+    "source": "https://en.wikipedia.org/wiki/Instagram"
   }
 ]

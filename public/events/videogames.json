@@ -637,5 +637,32 @@
     "category": "videogames",
     "description": "Niantic's mobile game sent players out to catch Pokémon at real-world locations using their phones' GPS. It helped popularize location-based augmented reality.",
     "source": "https://en.wikipedia.org/wiki/Pok%C3%A9mon_Go"
+  },
+  {
+    "key": "doom-released",
+    "date": "1993-12-10",
+    "title": "Doom released",
+    "phrase": "the release of Doom",
+    "category": "videogames",
+    "description": "id Software released Doom as shareware, so players could pass the first episode around for free. Its fast 3D action, network deathmatch, and modding scene helped define the first-person shooter.",
+    "source": "https://en.wikipedia.org/wiki/Doom_(1993_video_game)"
+  },
+  {
+    "key": "half-life-released",
+    "date": "1998-11-19",
+    "title": "Half-Life released",
+    "phrase": "the release of Half-Life",
+    "category": "videogames",
+    "description": "Valve's first game put players in the boots of physicist Gordon Freeman during a disaster at the Black Mesa Research Facility, and told almost all of its story without cutscenes. A mod for it, Counter-Strike, became a game of its own.",
+    "source": "https://en.wikipedia.org/wiki/Half-Life_(video_game)"
+  },
+  {
+    "key": "xbox-released-north-america",
+    "date": "2001-11-15",
+    "title": "Xbox released in North America",
+    "phrase": "the release of the Xbox",
+    "category": "videogames",
+    "description": "Microsoft entered the console business with the Xbox, the first console with a built-in hard disk. It launched alongside Halo: Combat Evolved, and Xbox Live followed in 2002.",
+    "source": "https://en.wikipedia.org/wiki/Xbox_(console)"
   }
 ]
