@@ -232,5 +232,14 @@
     "category": "technology",
     "description": "Anthropic first released Claude as a chatbot in March 2023. In July, Claude 2 became the first Anthropic model available to the general public.",
     "source": "https://en.wikipedia.org/wiki/Claude_(AI)"
+  },
+  {
+    "key": "lego-brick-patent-filed",
+    "date": "1958-01-28",
+    "title": "Patent filed for the modern Lego brick",
+    "phrase": "the patent filing for the modern Lego brick",
+    "category": "technology",
+    "description": "Lego filed a patent application in Denmark for the modern brick design. It grew out of the self-locking bricks that the British inventor Hilary Page patented in 1940.",
+    "source": "https://en.wikipedia.org/wiki/Lego"
   }
 ]

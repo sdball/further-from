@@ -79,5 +79,50 @@
     "category": "programming",
     "description": "Linus Torvalds started developing Linux as a personal project while he was a student at the University of Helsinki in Finland. He released the first version of Linux, called version 0.01, on September 17, 1991. Since then, Linux has become one of the most widely used operating systems in the world, powering everything from servers and supercomputers to smartphones and embedded devices.",
     "source": "https://en.wikipedia.org/wiki/Linux"
+  },
+  {
+    "key": "typescript-released",
+    "date": "2012-10",
+    "title": "TypeScript released",
+    "phrase": "the release of TypeScript",
+    "category": "programming",
+    "description": "Microsoft released TypeScript, a typed superset of JavaScript, to the public as version 0.8 after two years of internal work. Anders Hejlsberg, the lead architect of C#, worked on it.",
+    "source": "https://en.wikipedia.org/wiki/TypeScript"
+  },
+  {
+    "key": "rust-1-0-released",
+    "date": "2015-05-15",
+    "title": "Rust 1.0 released",
+    "phrase": "the release of Rust 1.0",
+    "category": "programming",
+    "description": "Graydon Hoare created Rust in 2006 while working at Mozilla, which began sponsoring it officially in 2009. Rust 1.0, its first stable release, came out in 2015.",
+    "source": "https://en.wikipedia.org/wiki/Rust_(programming_language)"
+  },
+  {
+    "key": "github-launches",
+    "date": "2008-04",
+    "title": "GitHub launches",
+    "phrase": "the launch of GitHub",
+    "category": "programming",
+    "description": "Tom Preston-Werner, Chris Wanstrath, and P. J. Hyett launched GitHub, a site for hosting Git repositories. Microsoft has owned it since 2018.",
+    "source": "https://en.wikipedia.org/wiki/GitHub"
+  },
+  {
+    "key": "stack-overflow-launches",
+    "date": "2008-09-15",
+    "title": "Stack Overflow launches",
+    "phrase": "the launch of Stack Overflow",
+    "category": "programming",
+    "description": "Jeff Atwood and Joel Spolsky created Stack Overflow as a question-and-answer site for programmers, and opened its public beta on September 15, 2008.",
+    "source": "https://en.wikipedia.org/wiki/Stack_Overflow"
+  },
+  {
+    "key": "c-programming-language-book",
+    "date": "1978",
+    "title": "The C Programming Language published",
+    "phrase": "the publication of The C Programming Language",
+    "category": "programming",
+    "description": "Brian Kernighan and Dennis Ritchie, who originally designed and implemented C, wrote the book that came to be called K&R after its authors' initials.",
+    "source": "https://en.wikipedia.org/wiki/The_C_Programming_Language"
   }
 ]

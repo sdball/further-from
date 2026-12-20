@@ -241,5 +241,14 @@
     "category": "internet",
     "description": "Kevin Systrom and Mike Krieger released their photo-sharing app for the iPhone, with every photo cropped to a square. Facebook bought it in 2012 for about $1 billion.",
     "source": "https://en.wikipedia.org/wiki/Instagram"
+  },
+  {
+    "key": "vine-shut-down",
+    "date": "2017-01-17",
+    "title": "Vine shut down",
+    "phrase": "the shutdown of Vine",
+    "category": "internet",
+    "description": "Twitter shut down Vine, the app where people shared looping video clips of up to six seconds, and turned it into a camera app called Vine Camera. It had launched in January 2013.",
+    "source": "https://en.wikipedia.org/wiki/Vine_(service)"
   }
 ]
