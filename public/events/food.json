@@ -232,5 +232,14 @@
     "category": "food",
     "description": "The chip is a hyperbolic paraboloid. Science fiction author Gene Wolfe helped build the machine that cooks them, and part of the ashes of the can's inventor, Fredric Baur, were buried in one.",
     "source": "https://en.wikipedia.org/wiki/Pringles"
+  },
+  {
+    "key": "big-mac-introduced",
+    "date": "1967",
+    "title": "Big Mac introduced",
+    "phrase": "the introduction of the Big Mac",
+    "category": "food",
+    "description": "A McDonald's franchisee in the Pittsburgh area introduced the Big Mac, with two beef patties, cheese, pickles, and special sauce on a three-slice sesame-seed bun. It went nationwide in 1968.",
+    "source": "https://en.wikipedia.org/wiki/Big_Mac"
   }
 ]

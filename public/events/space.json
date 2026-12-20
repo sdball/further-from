@@ -115,5 +115,23 @@
     "category": "space",
     "description": "Launched on Christmas morning, folded origami-style to fit inside its rocket. On the way out to its orbit a million miles from Earth, it had to unfold a sunshield the size of a tennis court and it worked perfectly.",
     "source": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope"
+  },
+  {
+    "key": "apollo-13-launch",
+    "date": "1970-04-11",
+    "title": "Apollo 13 launches",
+    "phrase": "the launch of Apollo 13",
+    "category": "space",
+    "description": "Apollo 13 left for the Moon, but an oxygen tank exploded two days into the mission, so the crew looped around the Moon instead and returned safely to Earth on April 17.",
+    "source": "https://en.wikipedia.org/wiki/Apollo_13"
+  },
+  {
+    "key": "perseverance-lands-on-mars",
+    "date": "2021-02-18",
+    "title": "Perseverance rover lands on Mars",
+    "phrase": "the landing of the Perseverance rover on Mars",
+    "category": "space",
+    "description": "NASA's car-sized Perseverance rover landed in Jezero Crater, a site chosen for its ancient river delta, which may preserve evidence of past microbial life.",
+    "source": "https://en.wikipedia.org/wiki/Perseverance_(rover)"
   }
 ]
