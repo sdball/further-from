@@ -664,5 +664,23 @@
     "category": "videogames",
     "description": "Microsoft entered the console business with the Xbox, the first console with a built-in hard disk. It launched alongside Halo: Combat Evolved, and Xbox Live followed in 2002.",
     "source": "https://en.wikipedia.org/wiki/Xbox_(console)"
+  },
+  {
+    "key": "peasants-quest-released",
+    "date": "2004-08-02",
+    "title": "Peasant's Quest released",
+    "phrase": "the release of Peasant's Quest",
+    "category": "videogames",
+    "description": "A free browser game from Homestar Runner in the style of Sierra's early King's Quest adventures, typed commands and all. You play Rather Dashing, a peasant in short pants out for revenge on Trogdor, who burned down his cottage.",
+    "source": "https://en.wikipedia.org/wiki/Homestar_Runner"
+  },
+  {
+    "key": "strong-bads-cool-game-released",
+    "date": "2008-08-11",
+    "title": "Strong Bad's Cool Game for Attractive People released",
+    "phrase": "the release of Strong Bad's Cool Game for Attractive People",
+    "category": "videogames",
+    "description": "Telltale Games made Strong Bad the star of a five-episode adventure game for Windows and the Wii. The first episode was Homestar Ruiner, and the last, 8-Bit Is Enough, had Trogdor as its main villain.",
+    "source": "https://en.wikipedia.org/wiki/Strong_Bad%27s_Cool_Game_for_Attractive_People"
   }
 ]

@@ -250,5 +250,59 @@
     "category": "internet",
     "description": "Twitter shut down Vine, the app where people shared looping video clips of up to six seconds, and turned it into a camera app called Vine Camera. It had launched in January 2013.",
     "source": "https://en.wikipedia.org/wiki/Vine_(service)"
+  },
+  {
+    "key": "homestar-runner-launch",
+    "date": "2000-01-01",
+    "title": "Homestar Runner website launches",
+    "phrase": "the launch of the Homestar Runner website",
+    "category": "internet",
+    "description": "Brothers Mike and Matt Chapman were learning Flash, so they made cartoons out of a children's book parody Mike and his friend Craig Zobel had written in 1996. The site was named for its cheerful athlete, and then the villain, Strong Bad, stole the show.",
+    "source": "https://en.wikipedia.org/wiki/Homestar_Runner"
+  },
+  {
+    "key": "first-strong-bad-email",
+    "date": "2001-08-22",
+    "title": "First Strong Bad Email",
+    "phrase": "the first Strong Bad Email",
+    "category": "internet",
+    "description": "In \"some kinda robot,\" Strong Bad answers a fan who asks if he takes off his mask and boxing gloves before bed. The emails became the most popular thing on Homestar Runner, and by the summer of 2003 he was getting as many as eight thousand a day. He types his replies with the gloves on.",
+    "source": "https://en.wikipedia.org/wiki/Strong_Bad"
+  },
+  {
+    "key": "teen-girl-squad-debut",
+    "date": "2002-12-02",
+    "title": "Teen Girl Squad debuts",
+    "phrase": "the debut of Teen Girl Squad",
+    "category": "internet",
+    "description": "A fan asked Strong Bad to make a comic about her and her friends. He drew four stick-figure teenagers and was not kind to them. It got its own series on Homestar Runner.",
+    "source": "http://www.hrwiki.org/wiki/Teen_Girl_Squad_Issue_1"
+  },
+  {
+    "key": "trogdor-debut",
+    "date": "2003-01-13",
+    "title": "Trogdor the Burninator debuts",
+    "phrase": "the debut of Trogdor the Burninator",
+    "category": "internet",
+    "description": "In Strong Bad Email #58, \"dragon,\" Strong Bad shows how to draw a dragon and ends up with one that has a single big beefy arm, then gives him a metal theme song. Trogdor went on to burninate the countryside, the peasants, and a bonus track in Guitar Hero II.",
+    "source": "https://en.wikipedia.org/wiki/Strong_Bad#Trogdor"
+  },
+  {
+    "key": "strong-bad-virus-email",
+    "date": "2004-11-15",
+    "title": "Strong Bad's computer gets a virus",
+    "phrase": "the Strong Bad Email where the Compy 386 gets a virus",
+    "category": "internet",
+    "description": "In Strong Bad Email #118, \"virus,\" the Compy 386 turns out to have 423,827 viruses, and reality on Homestar Runner starts to come apart. Bubs fixes the problem with a shotgun.",
+    "source": "http://www.hrwiki.org/wiki/virus"
+  },
+  {
+    "key": "homestar-runner-returns",
+    "date": "2014-04-01",
+    "title": "Homestar Runner returns",
+    "phrase": "the return of Homestar Runner",
+    "category": "internet",
+    "description": "After nearly four years without a new cartoon, the Brothers Chaps posted one on April Fools' Day that made fun of how long it had been since they'd updated the site. It wasn't a prank: they've kept making them now and then ever since.",
+    "source": "https://en.wikipedia.org/wiki/Homestar_Runner"
   }
 ]
